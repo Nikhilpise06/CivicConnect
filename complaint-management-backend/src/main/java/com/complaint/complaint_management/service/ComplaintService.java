@@ -1,3 +1,4 @@
+
 package com.complaint.complaint_management.service;
 
 import com.complaint.complaint_management.dto.*;
@@ -17,12 +18,16 @@ public class ComplaintService {
 
     private final UserRepository userRepository;
 
+    private final AISummaryService aiSummaryService;
+
     public ComplaintService(
             ComplaintRepository complaintRepository,
-            UserRepository userRepository
+            UserRepository userRepository,
+            AISummaryService aiSummaryService
     ) {
         this.complaintRepository = complaintRepository;
         this.userRepository = userRepository;
+        this.aiSummaryService = aiSummaryService;
     }
 
     public ComplaintResponse create(ComplaintRequest request) {
@@ -46,6 +51,25 @@ public class ComplaintService {
 
         complaint.setUser(user);
 
+        // Generate AI Summary
+        try {
+
+            String summary = aiSummaryService.generateSummary(
+                    complaint.getDescription()
+            );
+
+            complaint.setAiSummary(summary);
+
+        } catch (Exception e) {
+
+            System.err.println(
+                    "AI Summary Generation Failed: " + e.getMessage()
+            );
+
+            complaint.setAiSummary("Summary unavailable");
+        }
+
+        // Save complaint with AI summary
         return ComplaintResponse.from(
                 complaintRepository.save(complaint)
         );

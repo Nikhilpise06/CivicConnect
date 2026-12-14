@@ -23,6 +23,9 @@ public class Complaint {
 
     private String status = "PENDING";
 
+    @Column(name = "ai_summary", length = 500)
+    private String aiSummary;
+
     private LocalDateTime createdAt = LocalDateTime.now();
 
     @ManyToOne
@@ -66,6 +69,10 @@ public class Complaint {
         return user;
     }
 
+    public String getAiSummary() {
+        return aiSummary;
+    }
+
 
     // Generate setters
 
@@ -99,5 +106,9 @@ public class Complaint {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public void setAiSummary(String aiSummary) {
+        this.aiSummary = aiSummary;
     }
 }

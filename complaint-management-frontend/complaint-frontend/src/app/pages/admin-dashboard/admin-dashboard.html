@@ -12,13 +12,13 @@
 
             <th>Title</th>
 
-            <th>Description</th>
+            <th>✨ AI Summary</th>
 
             <th>Location</th>
 
             <th>Status</th>
 
-            <th>Update Status</th>
+            <th class="status-column">Status</th>
 
         </tr>
 
@@ -28,11 +28,13 @@
 
             <td>{{ c.title }}</td>
 
-            <td>{{ c.description }}</td>
+            <td>
+                {{ c.aiSummary || 'Summary unavailable' }}
+            </td>
 
             <td>{{ c.location }}</td>
 
-            <td>{{ c.status }}</td>
+            <td class="status-column">{{ c.status }}</td>
 
             <td>
 

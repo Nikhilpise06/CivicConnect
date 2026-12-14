@@ -15,7 +15,8 @@ public record ComplaintResponse(
         LocalDateTime createdAt,
         Long userId,
         String userName,
-        String userEmail
+        String userEmail,
+        String aiSummary
 
 ) {
 
@@ -31,7 +32,8 @@ public record ComplaintResponse(
                 c.getCreatedAt(),
                 c.getUser().getId(),
                 c.getUser().getName(),
-                c.getUser().getEmail()
+                c.getUser().getEmail(),
+                c.getAiSummary()
         );
     }
 }

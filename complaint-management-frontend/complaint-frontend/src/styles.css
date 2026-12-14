@@ -147,3 +147,19 @@ th {
         justify-content: center;
     }
 }
+
+
+/* Status Column */
+
+.status-column {
+    min-width: 130px;
+    white-space: nowrap;
+    padding: 15px;
+}
+
+/* Update Status Column */
+
+.update-column {
+    min-width: 160px;
+    white-space: nowrap;
+}
